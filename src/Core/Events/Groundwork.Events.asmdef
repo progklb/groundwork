@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Events",
+    "rootNamespace": "Groundwork.Events",
+    "references": [],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

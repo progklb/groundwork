@@ -1,6 +1,6 @@
 {
   "name": "com.progklb.groundwork.geometry",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "displayName": "Groundwork.Geometry",
   "description": "Builds low-poly meshes as plain data that any engine can use.",
   "unity": "6000.3"

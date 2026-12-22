@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 (2026-12-22)
+
+- **Events:** an event bus for any type of event, with base types, one-off subscriptions and events held for later. From Fantasy Sim.
+
+
 ## 0.7.0 (2026-12-22)
 
 - **Pathfinding:** A* for grids and for any graph, and distance fields for crowds. The grid search comes from Fantasy Sim.
