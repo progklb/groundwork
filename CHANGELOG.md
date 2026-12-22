@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0 (2026-12-22)
+
+- **Logging:** a log that can write anywhere. It replaces the one in utilities-unity, which could only write to Unity.
+
 ## 0.13.0 (2026-12-22)
 
 - **Motion:** springs, easings, tweens and smooth following. The spring and two of the easings come from from-cells.

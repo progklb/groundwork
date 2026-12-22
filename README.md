@@ -19,6 +19,7 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 | Core | [StateMachine](src/Core/StateMachine) | State machines written in a few lines, which can be nested |
 | Core | [Timing](src/Core/Timing) | Timers, cooldowns, schedules and fixed steps |
 | Core | [Motion](src/Core/Motion) | Springs, easing and tweens that make things feel alive |
+| Core | [Logging](src/Core/Logging) | A small log with levels and topics |
 | Unity | [Sound for Unity](adapters/Unity/Sound) | Turns recipes into AudioClips and shows them in the Inspector |
 | Unity | [Geometry for Unity](adapters/Unity/Geometry) | Turns meshes into Unity's, and takes Unity vectors and colours |
 

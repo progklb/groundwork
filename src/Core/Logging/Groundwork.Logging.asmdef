@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Logging",
+    "rootNamespace": "Groundwork.Logging",
+    "references": [],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}
