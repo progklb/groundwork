@@ -14,7 +14,10 @@ jobs:
       - run: dotnet test -c Release
       # The samples prove that the packages work outside an engine.
       - run: dotnet run -c Release --project samples/SoundDemo -- sounds
+      - run: dotnet run -c Release --project samples/GeometryDemo -- models
       - uses: actions/upload-artifact@v4
         with:
-          name: sounds
-          path: sounds
+          name: samples
+          path: |
+            sounds
+            models

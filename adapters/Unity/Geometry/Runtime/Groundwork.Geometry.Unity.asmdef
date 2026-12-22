@@ -1,0 +1,6 @@
+{
+    "name": "Groundwork.Geometry.Unity",
+    "rootNamespace": "Groundwork.Geometry.Unity",
+    "references": ["Groundwork.Geometry"],
+    "autoReferenced": false
+}

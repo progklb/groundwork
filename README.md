@@ -7,7 +7,9 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 | Foundation | [Foundation](src/Foundation) | Seeded random numbers, noise, grid points, an ordered map |
 | Core | [Saves](src/Core/Saves) | Saves whole object graphs safely, and still loads them after the code changes |
 | Core | [Sound](src/Core/Sound) | Describes sounds as recipes and renders them to samples |
+| Core | [Geometry](src/Core/Geometry) | Builds low-poly meshes and 2D shapes in code, and writes .obj files |
 | Unity | [Sound for Unity](adapters/Unity/Sound) | Turns recipes into AudioClips and shows them in the Inspector |
+| Unity | [Geometry for Unity](adapters/Unity/Geometry) | Turns meshes into Unity's, and takes Unity vectors and colours |
 
 ## Layers
 
@@ -52,8 +54,9 @@ After cloning a game that uses it, run `git submodule update --init`.
 ## Work on it
 
 ```sh
-dotnet test                              # everything
-dotnet run --project samples/SoundDemo   # writes a few .wav files
+dotnet test                                 # everything
+dotnet run --project samples/SoundDemo      # writes a few .wav files
+dotnet run --project samples/GeometryDemo   # writes a small 3D scene as an .obj file
 ```
 
 The rules for changing the library, adding packages, making versions and working in the submodule are in

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (2026-12-22)
+
+- **Geometry:** low-poly solids, batches of boxes and stones, faceted 2D shapes, and an .obj writer. From From Cells.
+- **Geometry for Unity:** turns them into Unity meshes, and lets the batches take Unity's vectors, matrices and colours.
+
 ## 0.1.0 (2026-12-22)
 
 The first packages.
