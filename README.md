@@ -9,6 +9,7 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 | Core | [Sound](src/Core/Sound) | Describes sounds as recipes and renders them to samples |
 | Core | [Geometry](src/Core/Geometry) | Builds low-poly meshes and 2D shapes in code, and writes .obj files |
 | Core | [UtilityAI](src/Core/UtilityAI) | Lets agents choose actions by scoring how useful each one is |
+| Core | [Genetics](src/Core/Genetics) | Genes with inheritance, mutation and populations |
 | Unity | [Sound for Unity](adapters/Unity/Sound) | Turns recipes into AudioClips and shows them in the Inspector |
 | Unity | [Geometry for Unity](adapters/Unity/Geometry) | Turns meshes into Unity's, and takes Unity vectors and colours |
 

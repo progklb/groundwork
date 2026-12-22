@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (2026-12-22)
+
+- **Genetics:** genomes that can be crossed, divided, mutated and compared, and what is typical of a population. From Fantasy Sim.
+
+
 ## 0.3.0 (2026-12-22)
 
 - **UtilityAI:** agents that choose actions by scoring them, with response curves, momentum and varied choices. From Fantasy Sim.
