@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0 (2026-12-22)
+
+- **Timing:** timers, cooldowns, a scheduler and fixed steps, all in game time. It replaces the timers in utilities-unity.
+
 ## 0.11.0 (2026-12-22)
 
 - **StateMachine:** states with rules, timeouts and machines inside machines. It replaces the idea in utilities-unity, without needing Unity.

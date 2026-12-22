@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Timing",
+    "rootNamespace": "Groundwork.Timing",
+    "references": [],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

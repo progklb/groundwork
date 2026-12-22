@@ -1,10 +1,10 @@
 {
   "name": "com.progklb.groundwork.genetics",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "displayName": "Groundwork.Genetics",
   "description": "Genes, genomes, inheritance and mutation.",
   "unity": "6000.3",
   "dependencies": {
-    "com.progklb.groundwork.foundation": "0.11.0"
+    "com.progklb.groundwork.foundation": "0.12.0"
   }
 }
