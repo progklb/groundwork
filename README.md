@@ -20,6 +20,7 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 | Core | [Timing](src/Core/Timing) | Timers, cooldowns, schedules and fixed steps |
 | Core | [Motion](src/Core/Motion) | Springs, easing and tweens that make things feel alive |
 | Core | [Logging](src/Core/Logging) | A small log with levels and topics |
+| Systems | [Evolution](src/Systems/Evolution) | Evolves anything you can breed and score |
 | Unity | [Sound for Unity](adapters/Unity/Sound) | Turns recipes into AudioClips and shows them in the Inspector |
 | Unity | [Geometry for Unity](adapters/Unity/Geometry) | Turns meshes into Unity's, and takes Unity vectors and colours |
 
@@ -28,7 +29,7 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 ```
 your game
   adapters/Unity, adapters/Godot   wrap packages for one engine
-  src/Systems                      combine Core packages (none yet)
+  src/Systems                      combine Core packages
   src/Core                         one system each, using only Foundation
   src/Foundation                   uses nothing
 ```

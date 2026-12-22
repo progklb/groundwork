@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Standard 2.1 and C# 9 are the most that Unity 6.3 can load. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <RootNamespace>Groundwork.Evolution</RootNamespace>
+    <Description>A genetic algorithm that evolves anything you can breed and score.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Foundation/Groundwork.Foundation.csproj" />
+    <ProjectReference Include="../../Core/Genetics/Groundwork.Genetics.csproj" />
+  </ItemGroup>
+</Project>

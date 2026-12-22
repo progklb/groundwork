@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Evolution",
+    "rootNamespace": "Groundwork.Evolution",
+    "references": ["Groundwork.Foundation", "Groundwork.Genetics"],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

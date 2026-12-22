@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0 (2026-12-22)
+
+- **Evolution:** a genetic algorithm for genomes or anything else, and the first package that combines others. New.
+
 ## 0.14.0 (2026-12-22)
 
 - **Logging:** a log that can write anywhere. It replaces the one in utilities-unity, which could only write to Unity.
