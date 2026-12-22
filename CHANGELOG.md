@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 (2026-12-22)
+
+- **StateMachine:** states with rules, timeouts and machines inside machines. It replaces the idea in utilities-unity, without needing Unity.
+
 ## 0.10.0 (2026-12-22)
 
 - **Stats:** stats with timed modifiers and formulas, and meters for health, mana or fuel. New.

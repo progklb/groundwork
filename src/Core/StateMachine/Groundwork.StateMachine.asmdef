@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.StateMachine",
+    "rootNamespace": "Groundwork.StateMachine",
+    "references": [],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

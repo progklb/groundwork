@@ -1,0 +1,7 @@
+{
+  "name": "com.progklb.groundwork.statemachine",
+  "version": "0.11.0",
+  "displayName": "Groundwork.StateMachine",
+  "description": "State machines for characters, doors, menus and whole games.",
+  "unity": "6000.3"
+}
