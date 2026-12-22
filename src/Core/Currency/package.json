@@ -1,6 +1,6 @@
 {
   "name": "com.progklb.groundwork.currency",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "displayName": "Groundwork.Currency",
   "description": "Prices, wallets and bills in any number of currencies or resources.",
   "unity": "6000.3"

@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Stats",
+    "rootNamespace": "Groundwork.Stats",
+    "references": [],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

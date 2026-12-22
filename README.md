@@ -15,6 +15,7 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 | Core | [Pathfinding](src/Core/Pathfinding) | Ways across grids, graphs and whole maps at once |
 | Core | [Events](src/Core/Events) | Tells the rest of the game what happened |
 | Core | [Dice](src/Core/Dice) | Dice such as 2d6+3, and d20 checks |
+| Core | [Stats](src/Core/Stats) | Named stats with modifiers, and meters such as health |
 | Unity | [Sound for Unity](adapters/Unity/Sound) | Turns recipes into AudioClips and shows them in the Inspector |
 | Unity | [Geometry for Unity](adapters/Unity/Geometry) | Turns meshes into Unity's, and takes Unity vectors and colours |
 

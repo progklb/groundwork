@@ -1,39 +1,36 @@
 # Changelog
 
+## 0.10.0 (2026-12-22)
+
+- **Stats:** stats with timed modifiers and formulas, and meters for health, mana or fuel. New.
+
 ## 0.9.0 (2026-12-22)
 
 - **Dice:** dice rolls, and d20 checks with advantage and odds. From Fantasy Sim, where the type is called `Dice` instead of `DiceRoll`.
-
 
 ## 0.8.0 (2026-12-22)
 
 - **Events:** an event bus for any type of event, with base types, one-off subscriptions and events held for later. From Fantasy Sim.
 
-
 ## 0.7.0 (2026-12-22)
 
 - **Pathfinding:** A* for grids and for any graph, and distance fields for crowds. The grid search comes from Fantasy Sim.
-
 
 ## 0.6.0 (2026-12-22)
 
 - **Currency:** amounts, wallets and bills in any number of currencies. The idea comes from the nutrients in from-cells.
 
-
 ## 0.5.0 (2026-12-22)
 
 - **Needs:** needs such as hunger or fuel, with urgency, harm and wellbeing. From Fantasy Sim, without its own list of needs.
-
 
 ## 0.4.0 (2026-12-22)
 
 - **Genetics:** genomes that can be crossed, divided, mutated and compared, and what is typical of a population. From Fantasy Sim.
 
-
 ## 0.3.0 (2026-12-22)
 
 - **UtilityAI:** agents that choose actions by scoring them, with response curves, momentum and varied choices. From Fantasy Sim.
-
 
 ## 0.2.0 (2026-12-22)
 
