@@ -56,7 +56,5 @@ dotnet test                              # everything
 dotnet run --project samples/SoundDemo   # writes a few .wav files
 ```
 
-To add a package, copy the shape of an existing one: a `.csproj`, an `.asmdef`, a `package.json`, a `csc.rsp`, a README, and
-a test project. Run `tools/make-metas.sh` after adding files, so that Unity can identify them.
-
-The whole repo has one version number, in `Directory.Build.props` and every `package.json`.
+The rules for changing the library, adding packages, making versions and working in the submodule are in
+[AGENTS.md](AGENTS.md).
