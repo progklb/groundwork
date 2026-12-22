@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 (2026-12-22)
+
+- **Pathfinding:** A* for grids and for any graph, and distance fields for crowds. The grid search comes from Fantasy Sim.
+
+
 ## 0.6.0 (2026-12-22)
 
 - **Currency:** amounts, wallets and bills in any number of currencies. The idea comes from the nutrients in from-cells.

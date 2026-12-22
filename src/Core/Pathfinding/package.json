@@ -1,0 +1,10 @@
+{
+  "name": "com.progklb.groundwork.pathfinding",
+  "version": "0.7.0",
+  "displayName": "Groundwork.Pathfinding",
+  "description": "Finds ways across grids and any other kind of map.",
+  "unity": "6000.3",
+  "dependencies": {
+    "com.progklb.groundwork.foundation": "0.7.0"
+  }
+}

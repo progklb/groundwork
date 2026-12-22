@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Pathfinding",
+    "rootNamespace": "Groundwork.Pathfinding",
+    "references": ["Groundwork.Foundation"],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}
