@@ -11,6 +11,7 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 | Core | [UtilityAI](src/Core/UtilityAI) | Lets agents choose actions by scoring how useful each one is |
 | Core | [Genetics](src/Core/Genetics) | Genes with inheritance, mutation and populations |
 | Core | [Needs](src/Core/Needs) | Needs that run down over time, grow urgent and do harm |
+| Core | [Currency](src/Core/Currency) | Prices, wallets and bills in any number of currencies |
 | Unity | [Sound for Unity](adapters/Unity/Sound) | Turns recipes into AudioClips and shows them in the Inspector |
 | Unity | [Geometry for Unity](adapters/Unity/Geometry) | Turns meshes into Unity's, and takes Unity vectors and colours |
 

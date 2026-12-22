@@ -1,10 +1,10 @@
 {
   "name": "com.progklb.groundwork.sound.unity",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "displayName": "Groundwork.Sound.Unity",
   "description": "Turns Groundwork.Sound recipes into AudioClips and shows them in the Inspector.",
   "unity": "6000.3",
   "dependencies": {
-    "com.progklb.groundwork.sound": "0.5.0"
+    "com.progklb.groundwork.sound": "0.6.0"
   }
 }

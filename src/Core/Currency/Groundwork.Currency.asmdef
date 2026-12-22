@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Currency",
+    "rootNamespace": "Groundwork.Currency",
+    "references": [],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

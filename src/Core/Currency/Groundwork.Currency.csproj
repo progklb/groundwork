@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Standard 2.1 and C# 9 are the most that Unity 6.3 can load. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <RootNamespace>Groundwork.Currency</RootNamespace>
+    <Description>Prices, wallets and bills in any number of currencies or resources.</Description>
+  </PropertyGroup>
+</Project>

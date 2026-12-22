@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (2026-12-22)
+
+- **Currency:** amounts, wallets and bills in any number of currencies. The idea comes from the nutrients in from-cells.
+
+
 ## 0.5.0 (2026-12-22)
 
 - **Needs:** needs such as hunger or fuel, with urgency, harm and wellbeing. From Fantasy Sim, without its own list of needs.
