@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (2026-12-22)
+
+- **Needs:** needs such as hunger or fuel, with urgency, harm and wellbeing. From Fantasy Sim, without its own list of needs.
+
+
 ## 0.4.0 (2026-12-22)
 
 - **Genetics:** genomes that can be crossed, divided, mutated and compared, and what is typical of a population. From Fantasy Sim.
