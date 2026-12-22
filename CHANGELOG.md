@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 (2026-12-22)
+
+- **Dice:** dice rolls, and d20 checks with advantage and odds. From Fantasy Sim, where the type is called `Dice` instead of `DiceRoll`.
+
+
 ## 0.8.0 (2026-12-22)
 
 - **Events:** an event bus for any type of event, with base types, one-off subscriptions and events held for later. From Fantasy Sim.
