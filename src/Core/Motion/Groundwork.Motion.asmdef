@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Motion",
+    "rootNamespace": "Groundwork.Motion",
+    "references": ["Groundwork.Foundation"],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

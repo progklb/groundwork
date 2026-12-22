@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Standard 2.1 and C# 9 are the most that Unity 6.3 can load. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <RootNamespace>Groundwork.Motion</RootNamespace>
+    <Description>Springs, easing and tweens that make things feel alive.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Foundation/Groundwork.Foundation.csproj" />
+  </ItemGroup>
+</Project>

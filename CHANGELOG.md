@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0 (2026-12-22)
+
+- **Motion:** springs, easings, tweens and smooth following. The spring and two of the easings come from from-cells.
+
 ## 0.12.0 (2026-12-22)
 
 - **Timing:** timers, cooldowns, a scheduler and fixed steps, all in game time. It replaces the timers in utilities-unity.

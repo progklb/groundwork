@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- One version for the whole repo. The package.json files carry the same number; the architecture tests check it. -->
-    <Version>0.12.0</Version>
+    <Version>0.13.0</Version>
     <LangVersion>9.0</LangVersion>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
