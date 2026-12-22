@@ -1,0 +1,10 @@
+{
+  "name": "com.progklb.groundwork.utilityai",
+  "version": "0.3.0",
+  "displayName": "Groundwork.UtilityAI",
+  "description": "Lets agents choose what to do by scoring how useful each action is right now.",
+  "unity": "6000.3",
+  "dependencies": {
+    "com.progklb.groundwork.foundation": "0.3.0"
+  }
+}

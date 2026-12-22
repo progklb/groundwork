@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.UtilityAI",
+    "rootNamespace": "Groundwork.UtilityAI",
+    "references": ["Groundwork.Foundation"],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

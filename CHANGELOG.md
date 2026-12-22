@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-22)
+
+- **UtilityAI:** agents that choose actions by scoring them, with response curves, momentum and varied choices. From Fantasy Sim.
+
+
 ## 0.2.0 (2026-12-22)
 
 - **Geometry:** low-poly solids, batches of boxes and stones, faceted 2D shapes, and an .obj writer. From From Cells.
