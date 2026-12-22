@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Standard 2.1 and C# 9 are the most that Unity 6.3 can load. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <RootNamespace>Groundwork.Saves</RootNamespace>
+    <Description>Saves whole object graphs safely: named saves, backups, and old saves that still load.</Description>
+  </PropertyGroup>
+</Project>

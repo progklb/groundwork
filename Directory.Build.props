@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <!-- One version for the whole repo. The package.json files carry the same number; the architecture tests check it. -->
+    <Version>0.1.0</Version>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <!-- Build output goes to artifacts/, never beside the source, because Unity would import any .dll it found there. -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+  </PropertyGroup>
+</Project>

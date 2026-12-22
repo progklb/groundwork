@@ -1,0 +1,7 @@
+{
+  "name": "com.progklb.groundwork.saves",
+  "version": "0.1.0",
+  "displayName": "Groundwork.Saves",
+  "description": "Saves whole object graphs safely: named saves, backups, and old saves that still load.",
+  "unity": "6000.3"
+}

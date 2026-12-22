@@ -1,0 +1,6 @@
+{
+    "name": "Groundwork.Sound.Unity",
+    "rootNamespace": "Groundwork.Sound.Unity",
+    "references": ["Groundwork.Sound"],
+    "autoReferenced": false
+}

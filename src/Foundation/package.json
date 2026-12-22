@@ -1,0 +1,7 @@
+{
+  "name": "com.progklb.groundwork.foundation",
+  "version": "0.1.0",
+  "displayName": "Groundwork.Foundation",
+  "description": "Seeded random numbers, noise, grid points and an ordered map.",
+  "unity": "6000.3"
+}

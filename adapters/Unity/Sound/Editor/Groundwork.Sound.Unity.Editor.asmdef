@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Sound.Unity.Editor",
+    "rootNamespace": "Groundwork.Sound.Unity.Editor",
+    "references": ["Groundwork.Sound"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}

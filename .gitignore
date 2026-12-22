@@ -1,0 +1,9 @@
+artifacts/
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+TestResults/
+.DS_Store

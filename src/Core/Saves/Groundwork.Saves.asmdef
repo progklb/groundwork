@@ -1,0 +1,7 @@
+{
+    "name": "Groundwork.Saves",
+    "rootNamespace": "Groundwork.Saves",
+    "references": [],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}
