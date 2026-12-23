@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0 (2026-12-23)
+
+- **Toolkit and Sound for Unity** name the Unity modules they use. Toolkit didn't compile in a project without Physics 2D, such as one made from the 3D (URP) template.
+- **Saves:** dictionaries and sets keep the way they compare. A set that ignored case started to care about it after loading, unless a constructor had made it. Saves from older versions still load, but older versions can't read saves from this one.
+- **Saves, Breaking:** a dictionary or set with a comparer of your own is refused when saving, unless that comparer is in a static field.
+- **Pathfinding:** a `GridPathfinder` that comes from a save works again. It threw a `NullReferenceException`.
+- **Stats:** a `Modifier` that runs out can be on several stats, or be used again. Each stat counts down for itself, so to see how long one still lasts, look in `Stat.Modifiers` and not at the modifier you added.
+
 ## 0.17.0 (2026-12-23)
 
 - **Toolkit for Unity:** clip banks, cameras that follow or mirror, small movement components, a state machine for the Inspector, settings assets, particle bursts, and editor tools. New. It brings together the best of utilities-unity and the Core folder of from-cells.
