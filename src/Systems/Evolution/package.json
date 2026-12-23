@@ -1,11 +1,11 @@
 {
   "name": "com.progklb.groundwork.evolution",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "displayName": "Groundwork.Evolution",
   "description": "A genetic algorithm that evolves anything you can breed and score.",
   "unity": "6000.3",
   "dependencies": {
-    "com.progklb.groundwork.foundation": "0.16.0",
-    "com.progklb.groundwork.genetics": "0.16.0"
+    "com.progklb.groundwork.foundation": "0.17.0",
+    "com.progklb.groundwork.genetics": "0.17.0"
   }
 }

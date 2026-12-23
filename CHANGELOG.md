@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.0 (2026-12-23)
+
+- **Toolkit for Unity:** clip banks, cameras that follow or mirror, small movement components, a state machine for the Inspector, settings assets, particle bursts, and editor tools. New. It brings together the best of utilities-unity and the Core folder of from-cells.
+- **Foundation:** `ShuffleBag` hands out items in a random order without repeating itself.
+
 ## 0.16.0 (2026-12-23)
 
 - **Names:** a grammar that builds names from rules, a model that learns from examples, and a book that keeps them unique. New. It can replace the name generators in Fantasy Sim and from-cells.

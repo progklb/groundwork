@@ -1,6 +1,6 @@
 {
   "name": "com.progklb.groundwork.timing",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "displayName": "Groundwork.Timing",
   "description": "Timers, cooldowns, schedules and fixed steps, driven by the game's own time.",
   "unity": "6000.3"

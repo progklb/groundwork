@@ -21,6 +21,7 @@ When a rule and a habit disagree, the rule wins. When this file and the code dis
 | combines two or more Core packages | `src/Systems/<Name>` |
 | is tiny, and at least two packages need it | `src/Foundation` |
 | turns a package into something an engine can show, play or edit | `adapters/<Engine>/<Name>` |
+| is a component or editor tool that only makes sense in Unity | `adapters/Unity/Toolkit` |
 | mentions a creature, level, currency or balance number | the game, not here |
 
 - **Add code when a second project needs it,** or when it is already generic and tested. Don't add it because it might be

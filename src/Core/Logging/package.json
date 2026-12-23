@@ -1,6 +1,6 @@
 {
   "name": "com.progklb.groundwork.logging",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "displayName": "Groundwork.Logging",
   "description": "A small log with levels and topics that can write anywhere.",
   "unity": "6000.3"

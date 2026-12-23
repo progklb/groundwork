@@ -7,7 +7,7 @@ const REPO = 'https://github.com/progklb/groundwork';
 const $ = (selector, root = document) => root.querySelector(selector);
 
 const LAYERS = [
-  { id: 'adapters', name: 'Engines', say: 'Thin wrappers that turn a package into something your engine can show, play or edit.', soil: '#7b2f45', ink: '#fff', pit: '#5c1f33' },
+  { id: 'adapters', name: 'Engines', say: 'Thin wrappers that let your engine show, play or edit a package, and parts that are ready to use.', soil: '#7b2f45', ink: '#fff', pit: '#5c1f33' },
   { id: 'systems', name: 'Systems', say: 'Several core packages combined into something bigger.', soil: '#d8573a', ink: '#2b0f14', pit: '#a93a22' },
   { id: 'core', name: 'Core', say: 'One job each. They never depend on each other, so take any of them on its own.', soil: '#f2b23f', ink: '#2b1630', pit: '#b9701a' },
   { id: 'foundation', name: 'Foundation', say: 'Bedrock. Everything above can rest on it, and it rests on nothing.', soil: '#2c3a63', ink: '#fff', pit: '#1b2545' },

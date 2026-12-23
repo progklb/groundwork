@@ -1,0 +1,12 @@
+{
+  "name": "com.progklb.groundwork.toolkit.unity",
+  "version": "0.17.0",
+  "displayName": "Groundwork.Toolkit.Unity",
+  "description": "Ready-made Unity components for audio, cameras, movement and states, and a few editor tools.",
+  "unity": "6000.3",
+  "dependencies": {
+    "com.progklb.groundwork.foundation": "0.17.0",
+    "com.progklb.groundwork.motion": "0.17.0",
+    "com.progklb.groundwork.statemachine": "0.17.0"
+  }
+}
