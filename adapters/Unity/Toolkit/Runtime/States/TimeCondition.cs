@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Groundwork.Toolkit.Unity
 {
     /// <summary>Waits for some time.</summary>
-    [AddComponentMenu("Groundwork/Conditions/Time")]
+    [AddComponentMenu("Groundwork/States/Time Condition")]
     public sealed class TimeCondition : Condition
     {
         [Min(0f)] public float Seconds = 1f;

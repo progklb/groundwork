@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Groundwork.Toolkit.Unity
 {
     /// <summary>Keeps something within an area, such as a camera on a map. It can stop hard at the edge, or give a little and slide back.</summary>
-    [AddComponentMenu("Groundwork/Keep Inside"), DefaultExecutionOrder(50)]
+    [AddComponentMenu("Groundwork/Movement/Keep Inside"), DefaultExecutionOrder(50)]
     public sealed class KeepInside : MonoBehaviour
     {
         public Bounds Area = new Bounds(Vector3.zero, Vector3.one * 10f);

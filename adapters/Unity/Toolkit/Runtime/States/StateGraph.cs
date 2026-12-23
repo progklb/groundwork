@@ -7,7 +7,7 @@ namespace Groundwork.Toolkit.Unity
     /// A state machine to build in the Inspector, without code. Each state is a <see cref="StateNode"/> on a child object,
     /// and only the object of the current state is active. In code, use Groundwork.StateMachine directly.
     /// </summary>
-    [AddComponentMenu("Groundwork/State Graph")]
+    [AddComponentMenu("Groundwork/States/State Graph")]
     public sealed class StateGraph : MonoBehaviour
     {
         public StateNode First;

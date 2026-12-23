@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.0 (2026-12-23)
+
+The last useful parts of utilities-unity, which can now be archived.
+
+- **Toolkit for Unity:** `GameLog` connects Logging to Unity's console, with a `LogSettings` asset to filter it.
+- **Toolkit for Unity:** `Singleton<T>`, which is ready before its Awake, removes doubles, and can create itself or survive scene changes.
+- **Toolkit for Unity:** clips that overlap (`ClipBank.Interval`), `AnimatorBool`, and an Inspector field for `FloatRange`.
+- **Toolkit for Unity:** the Layout window also fills by column, and from a position you type.
+- **Toolkit for Unity:** the components are in groups in the Add Component menu. Components you already placed keep working.
+- **Logging:** `TopicLog.Assert` and `Log.ClearLevels`.
+- **Foundation:** `FloatRange`.
+- **Saves:** a dictionary or set that compares in the usual way is loaded like that, even if the constructor makes one that doesn't.
+
 ## 0.18.0 (2026-12-23)
 
 - **Toolkit and Sound for Unity** name the Unity modules they use. Toolkit didn't compile in a project without Physics 2D, such as one made from the 3D (URP) template.

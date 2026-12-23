@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Groundwork.Toolkit.Unity
 {
     /// <summary>Tells other objects about the collisions and triggers of this one, so they don't need a script on it.</summary>
-    [AddComponentMenu("Groundwork/Collision Events")]
+    [AddComponentMenu("Groundwork/Events/Collision Events")]
     public sealed class CollisionEvents : MonoBehaviour
     {
         public event Action<Collision> Hit, HitEnded;

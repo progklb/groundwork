@@ -1,6 +1,6 @@
 {
   "name": "com.progklb.groundwork.stats",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "displayName": "Groundwork.Stats",
   "description": "Named stats that items, buffs and wounds can change, and meters such as health.",
   "unity": "6000.3"

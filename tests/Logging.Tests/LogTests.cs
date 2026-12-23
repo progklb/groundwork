@@ -33,5 +33,24 @@ public class LogTests
     }
 
     [Fact]
+    public void ClearingTheLevels_TreatsEveryTopicTheSameAgain()
+    {
+        _log.Written += e => _lines.Add(e.Topic);
+        _log.SetLevel("ai", LogLevel.Error);
+        _log.ClearLevels();
+        _log.For("ai").Info("x");
+        Assert.Equal(new[] { "ai" }, _lines);
+    }
+
+    [Fact]
+    public void AnAssertion_IsAnErrorOnlyWhenItFails()
+    {
+        _log.Written += e => _lines.Add(e.ToString());
+        _log.For("ai").Assert(true, "fine");
+        _log.For("ai").Assert(false, "wrong");
+        Assert.Equal(new[] { "[Error] ai: wrong" }, _lines);
+    }
+
+    [Fact]
     public void WithNobodyListening_NothingIsOn() => Assert.False(_log.For("ai").IsOn(LogLevel.Error));
 }

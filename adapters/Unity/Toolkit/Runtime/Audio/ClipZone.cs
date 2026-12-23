@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Groundwork.Toolkit.Unity
 {
     /// <summary>Gives every <see cref="ClipPlayer"/> that enters this trigger another bank, until it leaves. Works in 2D and 3D.</summary>
-    [AddComponentMenu("Groundwork/Clip Zone")]
+    [AddComponentMenu("Groundwork/Audio/Clip Zone")]
     public sealed class ClipZone : MonoBehaviour
     {
         public ClipBank Bank;

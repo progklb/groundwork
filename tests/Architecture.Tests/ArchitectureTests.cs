@@ -127,4 +127,26 @@ public class ArchitectureTests
         Assert.True(File.Exists(Path.Combine(Root, "site", "Demos", name + "Demo.cs")), "It needs a demo in C#.");
         Assert.True(File.Exists(Path.Combine(Root, "site", "wwwroot", "demos", name + ".js")), "It needs a page for the demo.");
     }
+
+    /// <summary>One convention, so that people find everything in the same three places.</summary>
+    [Fact]
+    public void UnityMenus_AreAllUnderGroundwork()
+    {
+        foreach (var file in Files("adapters/Unity", "*.cs"))
+        {
+            var code = File.ReadAllText(file);
+            var group = Path.GetFileName(Path.GetDirectoryName(file));
+            foreach (Match menu in Regex.Matches(code, @"(MenuItem\(|string Menu = |AddComponentMenu\(|menuName = )""([^""]*)"""))
+            {
+                string path = menu.Groups[2].Value;
+                string start = menu.Groups[1].Value switch
+                {
+                    "AddComponentMenu(" => $"Groundwork/{group}/",
+                    "menuName = " => "Groundwork/",
+                    _ => "Tools/Groundwork/",
+                };
+                Assert.True(path == "" || path.StartsWith(start), $"{file} has the menu '{path}', which should start with '{start}'.");
+            }
+        }
+    }
 }

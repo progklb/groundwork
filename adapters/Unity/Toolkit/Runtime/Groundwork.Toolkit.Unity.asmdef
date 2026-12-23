@@ -1,6 +1,6 @@
 {
     "name": "Groundwork.Toolkit.Unity",
     "rootNamespace": "Groundwork.Toolkit.Unity",
-    "references": ["Groundwork.Foundation", "Groundwork.Motion", "Groundwork.StateMachine"],
+    "references": ["Groundwork.Foundation", "Groundwork.Logging", "Groundwork.Motion", "Groundwork.StateMachine"],
     "autoReferenced": false
 }

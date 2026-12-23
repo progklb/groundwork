@@ -16,7 +16,10 @@ namespace Groundwork.Toolkit.Unity
         [Tooltip("Keeps playing one clip after another until it is stopped.")]
         public bool Loops;
 
-        [Min(0f), Tooltip("Seconds of silence between two clips.")]
+        [Min(0f), Tooltip("Seconds from the start of one clip to the start of the next, even if they overlap, such as 0.35 for footsteps. 0 waits until each clip ends.")]
+        public float Interval;
+
+        [Min(0f), Tooltip("Seconds of silence between two clips. Only used when the interval is 0.")]
         public float Pause;
 
         [Range(0f, 1f)]

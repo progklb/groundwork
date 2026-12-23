@@ -26,7 +26,7 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 | Systems | [Evolution](src/Systems/Evolution) | Evolves anything you can breed and score |
 | Unity | [Sound for Unity](adapters/Unity/Sound) | Turns recipes into AudioClips and shows them in the Inspector |
 | Unity | [Geometry for Unity](adapters/Unity/Geometry) | Turns meshes into Unity's, and takes Unity vectors and colours |
-| Unity | [Toolkit for Unity](adapters/Unity/Toolkit) | Ready-made components for audio, cameras, movement and states, and a few editor tools |
+| Unity | [Toolkit for Unity](adapters/Unity/Toolkit) | Ready-made components for audio, cameras, movement, states, logging and singletons, and a few editor tools |
 
 ## Layers
 

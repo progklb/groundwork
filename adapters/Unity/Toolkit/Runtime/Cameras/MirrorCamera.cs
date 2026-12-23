@@ -6,7 +6,7 @@ namespace Groundwork.Toolkit.Unity
     /// Copies the movements of another camera, but larger or smaller. With a factor below 1 it makes a background that drifts
     /// slowly behind the scene. A factor of 0 leaves that axis alone.
     /// </summary>
-    [AddComponentMenu("Groundwork/Mirror Camera"), RequireComponent(typeof(Camera)), DefaultExecutionOrder(100)]
+    [AddComponentMenu("Groundwork/Cameras/Mirror Camera"), RequireComponent(typeof(Camera)), DefaultExecutionOrder(100)]
     public sealed class MirrorCamera : MonoBehaviour
     {
         public Camera Source;

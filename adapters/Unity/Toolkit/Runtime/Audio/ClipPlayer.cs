@@ -7,7 +7,7 @@ namespace Groundwork.Toolkit.Unity
     /// <summary>
     /// Plays clips from a bank. Other banks can be put on top for a while, such as gravel instead of grass, and the newest one wins.
     /// </summary>
-    [AddComponentMenu("Groundwork/Clip Player"), RequireComponent(typeof(AudioSource))]
+    [AddComponentMenu("Groundwork/Audio/Clip Player"), RequireComponent(typeof(AudioSource))]
     public sealed class ClipPlayer : MonoBehaviour
     {
         [Tooltip("Played when no other bank is on top.")]
@@ -47,7 +47,7 @@ namespace Groundwork.Toolkit.Unity
             var clip = Next(bank);
             _source.pitch = 1f + Random.Range(-bank.PitchVariation, bank.PitchVariation);
             _source.PlayOneShot(clip, bank.Volume);
-            _wait = clip.length / _source.pitch + bank.Pause;
+            _wait = bank.Interval > 0f ? bank.Interval : clip.length / _source.pitch + bank.Pause;
         }
 
         /// <summary>Stops after the clip that plays now, or at once.</summary>
@@ -65,7 +65,10 @@ namespace Groundwork.Toolkit.Unity
         {
             if (!IsLooping) return;
             _wait -= Time.deltaTime;
-            if (_wait <= 0f) Play();
+            if (_wait > 0f) return;
+            float late = _wait;
+            Play();
+            _wait = Mathf.Max(0f, _wait + late); // keeps the rhythm steady on any frame rate
         }
 
         private AudioClip Next(ClipBank bank)

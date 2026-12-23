@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Groundwork.Toolkit.Unity
 {
     /// <summary>Makes something float gently around its place, such as a pickup or a boat.</summary>
-    [AddComponentMenu("Groundwork/Bob")]
+    [AddComponentMenu("Groundwork/Movement/Bob")]
     public sealed class Bob : MonoBehaviour
     {
         [Tooltip("How far it moves to each side, along each axis.")]

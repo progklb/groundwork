@@ -35,6 +35,9 @@ namespace Groundwork.Logging
         /// <summary>Shows more or less of one topic than of the rest, for example to look closely at one system.</summary>
         public void SetLevel(string topic, LogLevel minimum) => _levels[topic] = minimum;
 
+        /// <summary>Makes every topic use <see cref="MinimumLevel"/> again.</summary>
+        public void ClearLevels() => _levels.Clear();
+
         /// <summary>Whether an entry would go anywhere. Ask first when the message takes work to make.</summary>
         public bool IsOn(LogLevel level, string topic)
             => Written != null && level >= (_levels.TryGetValue(topic, out var own) ? own : MinimumLevel);
@@ -61,6 +64,9 @@ namespace Groundwork.Logging
         public void Info(string message) => _log.Write(LogLevel.Info, Topic, message);
         public void Warning(string message) => _log.Write(LogLevel.Warning, Topic, message);
         public void Error(string message) => _log.Write(LogLevel.Error, Topic, message);
+
+        /// <summary>Writes an error when something that should be true is not.</summary>
+        public void Assert(bool condition, string message) { if (!condition) Error(message); }
 
         /// <inheritdoc cref="Log.IsOn"/>
         public bool IsOn(LogLevel level) => _log.IsOn(level, Topic);

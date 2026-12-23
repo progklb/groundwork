@@ -55,7 +55,8 @@ When a rule and a habit disagree, the rule wins. When this file and the code dis
 - **Values behave like values.** Small types that are copied around are `readonly struct`s with equality.
 
 **Predictable behaviour.**
-- No static state that changes. No singletons.
+- No static state that changes, and no singletons, in `src`. The Unity Toolkit has `Singleton<T>` and `GameLog` for games that want
+  them, but no package depends on them being there.
 - Never read the clock or create unseeded random numbers inside a package. Take time, a seed or an `Rng` as a parameter.
 - The same input gives the same output. Games rely on this for saves and replays.
 - Reject bad arguments at once, with a message that says what was wrong. Don't log and carry on.
@@ -72,6 +73,18 @@ When a rule and a habit disagree, the rule wins. When this file and the code dis
 - Every public type gets a `<summary>` in plain English that says what it is for. Comments explain why, not what.
 - Make a type public only if a user of the package needs it. Everything public is a promise.
 - Don't allocate in code that runs every frame or for every sample.
+
+## Unity menus
+
+Everything is under the name Groundwork, in the place where Unity users look for it. A test checks this.
+
+| What | Where |
+| --- | --- |
+| Windows and commands | `Tools/Groundwork/<Name>` |
+| Components | `Groundwork/<Group>/<Name>` in Add Component, where the group is the folder the script is in |
+| Assets | `Groundwork/<Name>` in Create |
+
+Names are what the user reads, so they have spaces and capitals: `Time Scale`. A game uses its own name in the same three places.
 
 ## Tests
 

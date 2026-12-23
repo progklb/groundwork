@@ -5,7 +5,7 @@ using UnityEngine.Events;
 namespace Groundwork.Toolkit.Unity
 {
     /// <summary>One state of a <see cref="StateGraph"/>. Its game object, and everything under it, is only active during this state.</summary>
-    [AddComponentMenu("Groundwork/State Node"), DisallowMultipleComponent]
+    [AddComponentMenu("Groundwork/States/State Node"), DisallowMultipleComponent]
     public sealed class StateNode : MonoBehaviour
     {
         /// <summary>A way out of the state.</summary>

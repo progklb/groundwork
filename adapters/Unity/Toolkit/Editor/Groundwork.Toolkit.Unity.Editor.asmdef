@@ -1,7 +1,7 @@
 {
     "name": "Groundwork.Toolkit.Unity.Editor",
     "rootNamespace": "Groundwork.Toolkit.Unity.Editor",
-    "references": ["Groundwork.Toolkit.Unity"],
+    "references": ["Groundwork.Foundation", "Groundwork.Toolkit.Unity"],
     "includePlatforms": ["Editor"],
     "autoReferenced": false
 }

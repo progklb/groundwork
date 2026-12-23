@@ -1,7 +1,7 @@
 [
   {"key": "USound", "layer": "adapters", "name": "Sound for Unity", "short": "Recipes as AudioClips, editable in the Inspector", "path": "adapters/Unity/Sound", "needs": ["Sound"]},
   {"key": "UGeometry", "layer": "adapters", "name": "Geometry for Unity", "short": "Turns meshes into Unity meshes", "path": "adapters/Unity/Geometry", "needs": ["Geometry"]},
-  {"key": "UToolkit", "layer": "adapters", "name": "Toolkit for Unity", "short": "Cameras, footsteps, states and other ready-made parts", "path": "adapters/Unity/Toolkit", "needs": ["Foundation", "Motion", "StateMachine"]},
+  {"key": "UToolkit", "layer": "adapters", "name": "Toolkit for Unity", "short": "Cameras, footsteps, states and other ready-made parts", "path": "adapters/Unity/Toolkit", "needs": ["Foundation", "Logging", "Motion", "StateMachine"]},
   {"key": "Evolution", "layer": "systems", "name": "Evolution", "short": "Evolves anything you can breed and score", "path": "src/Systems/Evolution", "needs": ["Foundation", "Genetics"]},
   {"key": "Geometry", "layer": "core", "name": "Geometry", "short": "Low-poly meshes, built in code", "path": "src/Core/Geometry", "needs": []},
   {"key": "Sound", "layer": "core", "name": "Sound", "short": "Sound effects from recipes, with no audio files", "path": "src/Core/Sound", "needs": []},

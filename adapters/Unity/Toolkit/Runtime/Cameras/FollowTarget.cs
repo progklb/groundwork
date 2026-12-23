@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Groundwork.Toolkit.Unity
 {
     /// <summary>Follows something smoothly, at the same pace on any frame rate. Made for cameras, but it can move anything.</summary>
-    [AddComponentMenu("Groundwork/Follow Target")]
+    [AddComponentMenu("Groundwork/Cameras/Follow Target")]
     public sealed class FollowTarget : MonoBehaviour
     {
         public Transform Target;
