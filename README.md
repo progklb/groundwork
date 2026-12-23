@@ -85,3 +85,7 @@ It is in [`site`](site) and runs the real packages as WebAssembly. Every push to
 dotnet publish site -c Release -o artifacts/site
 python3 -m http.server -d artifacts/site/wwwroot
 ```
+
+## Licence
+
+[MIT](LICENSE). Use it in anything, including games you sell, as long as you keep the copyright notice.
