@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0 (2026-12-23)
+
+- **Names:** a grammar that builds names from rules, a model that learns from examples, and a book that keeps them unique. New. It can replace the name generators in Fantasy Sim and from-cells.
+
 ## 0.15.0 (2026-12-22)
 
 - **Evolution:** a genetic algorithm for genomes or anything else, and the first package that combines others. New.

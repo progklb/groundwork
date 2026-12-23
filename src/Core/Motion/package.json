@@ -1,10 +1,10 @@
 {
   "name": "com.progklb.groundwork.motion",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "displayName": "Groundwork.Motion",
   "description": "Springs, easing and tweens that make things feel alive.",
   "unity": "6000.3",
   "dependencies": {
-    "com.progklb.groundwork.foundation": "0.15.0"
+    "com.progklb.groundwork.foundation": "0.16.0"
   }
 }

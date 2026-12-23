@@ -8,6 +8,7 @@
   {"key": "Saves", "layer": "core", "name": "Saves", "short": "Whole worlds, saved and loaded safely", "path": "src/Core/Saves", "needs": []},
   {"key": "UtilityAI", "layer": "core", "name": "Utility AI", "short": "Agents that weigh up what to do", "path": "src/Core/UtilityAI", "needs": ["Foundation"]},
   {"key": "Genetics", "layer": "core", "name": "Genetics", "short": "Children that take after their parents", "path": "src/Core/Genetics", "needs": ["Foundation"]},
+  {"key": "Names", "layer": "core", "name": "Names", "short": "Elves, taverns and swords, all named for you", "path": "src/Core/Names", "needs": ["Foundation"]},
   {"key": "Dice", "layer": "core", "name": "Dice", "short": "2d6+3, and d20 checks", "path": "src/Core/Dice", "needs": ["Foundation"]},
   {"key": "StateMachine", "layer": "core", "name": "State machine", "short": "Guards, doors, menus and whole games", "path": "src/Core/StateMachine", "needs": []},
   {"key": "Stats", "layer": "core", "name": "Stats", "short": "Strength, speed and health, with buffs", "path": "src/Core/Stats", "needs": []},

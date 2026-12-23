@@ -165,3 +165,7 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 .lamp{width:26px;height:26px;border-radius:50%;background:#ffffff24;margin-right:8px}
 .demo select{font:600 16px Figtree,sans-serif;min-height:44px;border:0;border-radius:12px;padding:0 10px;background:#fff;color:#2b1630}
 .drums button:disabled{opacity:.4}
+.names{list-style:none;margin:0;padding:18px 14px 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;background:#7a4a1e}
+.names li{background:#ffe9c2;color:#4a2a18;border-radius:8px;padding:10px 12px;font-weight:700;overflow-wrap:anywhere}
+.demo textarea{font:500 16px/1.4 Figtree,sans-serif;width:100%;border:0;border-radius:12px;padding:10px 12px;background:#fff;color:#2b1630;resize:vertical}
+.demo [hidden]{display:none}

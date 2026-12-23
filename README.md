@@ -22,6 +22,7 @@ Small, engine-agnostic C# packages for games, each with its own tests. Take only
 | Core | [Timing](src/Core/Timing) | Timers, cooldowns, schedules and fixed steps |
 | Core | [Motion](src/Core/Motion) | Springs, easing and tweens that make things feel alive |
 | Core | [Logging](src/Core/Logging) | A small log with levels and topics |
+| Core | [Names](src/Core/Names) | Invents names and short texts from rules, or in the style of examples |
 | Systems | [Evolution](src/Systems/Evolution) | Evolves anything you can breed and score |
 | Unity | [Sound for Unity](adapters/Unity/Sound) | Turns recipes into AudioClips and shows them in the Inspector |
 | Unity | [Geometry for Unity](adapters/Unity/Geometry) | Turns meshes into Unity's, and takes Unity vectors and colours |
