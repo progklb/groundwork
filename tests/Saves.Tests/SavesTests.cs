@@ -147,6 +147,64 @@ public sealed class SavesTests : IDisposable
         Assert.Contains("Person.Anything", e.Message);
     }
 
+    internal sealed class Pantry { public Dictionary<string, int>? Shelves; public HashSet<string>? Seen; }
+
+    private sealed class ByLength : IEqualityComparer<string>
+    {
+        public static readonly ByLength Rule = new();
+        public bool Equals(string? a, string? b) => a?.Length == b?.Length;
+        public int GetHashCode(string s) => s.Length;
+    }
+
+    private sealed class Spelling { public readonly HashSet<string> Words = new(StringComparer.OrdinalIgnoreCase); public HashSet<string> Other = new(); }
+
+    [Fact]
+    public void Collections_StillCompareTheWayTheyDid()
+    {
+        var copy = Copy(new Pantry { Shelves = new(StringComparer.OrdinalIgnoreCase) { ["Jam"] = 3 }, Seen = new(ByLength.Rule) { "mouse" } });
+        Assert.Equal(3, copy.Shelves!["JAM"]);
+        Assert.Contains("spook", copy.Seen!);
+        Assert.Same(ByLength.Rule, copy.Seen!.Comparer);
+
+        var plain = Copy(new Pantry { Shelves = new() { ["Jam"] = 3 }, Seen = new(StringComparer.Ordinal) { "mouse" } });
+        Assert.False(plain.Shelves!.ContainsKey("JAM"));
+        Assert.DoesNotContain("MOUSE", plain.Seen!);
+    }
+
+    [Fact]
+    public void ACollectionMadeByAConstructor_IsKept_UnlessItCannotCompareTheSameWay()
+    {
+        var spelling = new Spelling { Words = { "Colour" }, Other = new(StringComparer.OrdinalIgnoreCase) { "Grey" } };
+        var m = new MemoryStream();
+        GraphWriter.Write(m, spelling, Settings);
+        m.Position = 0;
+        var after = new Spelling();
+        var words = after.Words;
+        GraphReader.Fill(m, after, Settings);
+        Assert.Same(words, after.Words);
+        Assert.Contains("COLOUR", after.Words);
+        Assert.Contains("GREY", after.Other);
+    }
+
+    [Fact]
+    public void AnUnknownWayToCompare_IsRefusedWhenSaving()
+    {
+        var e = Assert.Throws<SaveException>(() => Copy(new Pantry { Seen = new(new ByLength()) }));
+        Assert.Contains("Pantry.Seen", e.Message);
+        Assert.Contains("static field", e.Message);
+    }
+
+    /// <summary>Written by Groundwork 0.17.0, before saves said how a collection compares.</summary>
+    [Fact]
+    public void Graph_FromBeforeComparersWereSaved_StillLoads()
+    {
+        const string old = "AgAFASJHcm91bmR3b3JrLlRlc3RzLlNhdmVzVGVzdHMrUGFudHJ5AAICBFNlZW4BCQMkU3lzdGVtLkNvbGxlY3Rpb25zLkdlbmVyaWMuSGFzaFNldGAxAQICBA1TeXN0ZW0uU3RyaW5nAAAABQdTaGVsdmVzAwgGJ1N5c3RlbS5Db2xsZWN0aW9ucy5HZW5lcmljLkRpY3Rpb25hcnlgMgICBAAHDFN5c3RlbS5JbnQzMgAJAAADAQQDAQgFbW91c2UCCQNqYW0DAAAACgNUZWEBAAAA";
+        var pantry = GraphReader.Read<Pantry>(new MemoryStream(Convert.FromBase64String(old)), Settings);
+        Assert.Equal(3, pantry.Shelves!["jam"]);
+        Assert.Equal(1, pantry.Shelves["Tea"]);
+        Assert.Equal(new[] { "mouse" }, pantry.Seen!);
+    }
+
     private static void Text(Stream s, string text) => s.Write(System.Text.Encoding.UTF8.GetBytes(text));
     private static string Text(Stream s) => new StreamReader(s).ReadToEnd();
 

@@ -17,9 +17,13 @@ namespace Groundwork.Saves
     /// </summary>
     public sealed class GraphReader
     {
+        /// <summary>Added to the shape of maps and sets. Saves from before 0.18 don't have it.</summary>
+        internal const byte SaysHowItCompares = 0x80;
+
         private sealed class SavedType
         {
             public Shape Shape;
+            public bool SaysHowItCompares;
             public string Name = "";
             public TypeCode Code;
             public SavedType[] Parts = Array.Empty<SavedType>();
@@ -99,7 +103,9 @@ namespace Groundwork.Saves
             if (id < _types.Count) return _types[id];
             var t = new SavedType();
             _types.Add(t);
-            t.Shape = (Shape)_in.ReadByte();
+            byte shape = _in.ReadByte();
+            t.SaysHowItCompares = (shape & SaysHowItCompares) != 0;
+            t.Shape = (Shape)(shape & ~SaysHowItCompares);
             t.Name = Text()!;
             t.Parts = new SavedType[Number()];
             for (int i = 0; i < t.Parts.Length; i++) t.Parts[i] = TypeRef();
@@ -146,7 +152,12 @@ namespace Groundwork.Saves
             if (id < _objects.Count) return _objects[id];
             var type = TypeRef();
             int length = type.Shape == Shape.Array ? Number() : 0;
-            object o = type.Now == null ? Unknown.Value : CanReuse(existing, type.Now, length) ? existing! : Create(type.Now, length);
+            string? compares = type.SaysHowItCompares ? Text() : null;
+            object? comparer = type.Now != null && compares != null ? ComparerFacts.Find(compares, _settings) : null;
+            object o = type.Now == null ? Unknown.Value
+                : CanReuse(existing, type.Now, length) && (comparer == null || type.Now.Comparer!.Uses(existing!, comparer)) ? existing!
+                : comparer != null ? type.Now.Comparer!.Create(comparer)
+                : Create(type.Now, length);
             if (type.Now != null) _reused.Add(o);
             _objects.Add(o);
             _waiting.Enqueue((type, o, length));

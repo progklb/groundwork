@@ -41,6 +41,8 @@ namespace Groundwork.Saves
         public ConstructorInfo? Constructor { get; }
         public MethodInfo? Adder { get; }
         public MethodInfo? Clearer { get; }
+        /// <summary>How a map or set tells its keys apart, for those two.</summary>
+        public ComparerFacts? Comparer { get; }
 
         public static TypeFacts Of(Type t) => Known.GetOrAdd(t, x => new TypeFacts(x));
 
@@ -72,6 +74,7 @@ namespace Groundwork.Saves
                     Shape = g == typeof(List<>) ? Shape.List : g == typeof(Dictionary<,>) ? Shape.Map : g == typeof(HashSet<>) ? Shape.Set : g == typeof(Queue<>) ? Shape.Queue : Shape.Linked;
                     Inner = t.GetGenericArguments();
                     Constructor = t.GetConstructor(Type.EmptyTypes);
+                    if (Shape == Shape.Map || Shape == Shape.Set) Comparer = new ComparerFacts(t, Inner[0]);
                     if (Shape == Shape.Set) Adder = t.GetMethod("Add", Inner);
                     if (Shape == Shape.Queue) Adder = t.GetMethod("Enqueue", Inner);
                     if (Shape == Shape.Linked) Adder = t.GetMethod("AddLast", Inner);

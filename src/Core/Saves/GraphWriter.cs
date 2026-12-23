@@ -60,7 +60,7 @@ namespace Groundwork.Saves
             if (!t.IsArray && !_settings.Allows(t.IsGenericType ? t.GetGenericTypeDefinition() : t)) throw new SaveException($"{t} cannot be saved.");
             _types[t] = id = _types.Count;
             Number(id);
-            _out.Write((byte)facts.Shape);
+            _out.Write((byte)((byte)facts.Shape | (facts.Comparer != null ? GraphReader.SaysHowItCompares : 0)));
             Text(t.IsArray ? "[]" : (t.IsGenericType ? t.GetGenericTypeDefinition() : t).FullName);
             var parts = t.IsArray ? facts.Inner : t.IsGenericType ? t.GetGenericArguments() : Type.EmptyTypes;
             Number(parts.Length);
@@ -82,7 +82,11 @@ namespace Groundwork.Saves
             if (o.GetType().IsValueType) throw new SaveException($"A {o.GetType().Name} held as an object cannot be saved ({where}).");
             _ids[o] = id = _ids.Count;
             Number(id + 2);
-            try { TypeRef(o.GetType()); }
+            try
+            {
+                TypeRef(o.GetType());
+                if (TypeFacts.Of(o.GetType()).Comparer is ComparerFacts comparer) Text(comparer.NameOf(o, _settings));
+            }
             catch (SaveException e) { throw new SaveException($"{e.Message} It was found in {where}.", e); }
             if (o is Array a) Number(a.Length);
             _waiting.Enqueue(o);
