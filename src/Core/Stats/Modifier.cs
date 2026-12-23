@@ -12,7 +12,9 @@ namespace Groundwork.Stats
         Multiplier
     }
 
-    /// <summary>One thing that changes a stat, such as a sword, a potion or a broken leg.</summary>
+    /// <summary>
+    /// One thing that changes a stat, such as a sword, a potion or a broken leg. It can be added to several stats, and used again.
+    /// </summary>
     public sealed class Modifier
     {
         public ModifierKind Kind { get; }
@@ -21,8 +23,14 @@ namespace Groundwork.Stats
         /// <summary>Where it comes from, such as an item. It is used to take the modifier away again, and to explain the stat to the player.</summary>
         public object? Source { get; }
 
-        /// <summary>How long it still lasts, or infinity.</summary>
+        /// <summary>
+        /// How long it lasts, or infinity. In <see cref="Stat.Modifiers"/> it is how long it still lasts there, as each stat counts down
+        /// for itself.
+        /// </summary>
         public float TimeLeft { get; private set; }
+
+        /// <summary>The modifier this was started from, for one that is counting down on a stat.</summary>
+        private Modifier? _original;
 
         private Modifier(ModifierKind kind, float amount, object? source, float duration)
         {
@@ -36,6 +44,11 @@ namespace Groundwork.Stats
         public static Modifier Flat(float amount, object? source = null, float duration = float.PositiveInfinity) => new Modifier(ModifierKind.Flat, amount, source, duration);
         public static Modifier Percent(float share, object? source = null, float duration = float.PositiveInfinity) => new Modifier(ModifierKind.Percent, share, source, duration);
         public static Modifier Multiplier(float factor, object? source = null, float duration = float.PositiveInfinity) => new Modifier(ModifierKind.Multiplier, factor, source, duration);
+
+        /// <summary>What a stat holds on to. One that runs out is copied, so that it can count down there without changing anywhere else.</summary>
+        internal Modifier Started() => float.IsPositiveInfinity(TimeLeft) ? this : new Modifier(Kind, Amount, Source, TimeLeft) { _original = this };
+
+        internal bool Is(Modifier other) => this == other || _original == other;
 
         /// <summary>Lets time pass, and returns false once it is over.</summary>
         internal bool Age(float time) => (TimeLeft -= time) > 0f;

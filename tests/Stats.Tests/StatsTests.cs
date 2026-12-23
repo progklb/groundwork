@@ -129,4 +129,38 @@ public class StatsTests
         meter.SetMax(4f);
         Assert.Equal(1f, meter.Fraction);
     }
+
+    [Fact]
+    public void OneModifierOnTwoStats_LastsAsLongOnBoth_AndCanBeUsedAgain()
+    {
+        var poison = Modifier.Flat(-5f, "poison", duration: 10f);
+        var sheet = new StatSheet<S>().Define(S.Strength, 10f).Define(S.Agility, 10f);
+        sheet.Add(S.Strength, poison);
+        sheet.Add(S.Agility, poison);
+
+        sheet.Tick(6f);
+        Assert.Equal((5f, 5f), (sheet.Get(S.Strength), sheet.Get(S.Agility)));
+        Assert.Equal(4f, Assert.Single(sheet[S.Agility].Modifiers).TimeLeft);
+
+        sheet.Tick(4f);
+        Assert.Equal((10f, 10f), (sheet.Get(S.Strength), sheet.Get(S.Agility)));
+
+        sheet.Add(S.Strength, poison);
+        sheet.Tick(9f);
+        Assert.Equal(5f, sheet.Get(S.Strength));
+    }
+
+    [Fact]
+    public void ATimedModifier_CanBeTakenAwayEarly()
+    {
+        var stat = new Stat(10f);
+        var haste = Modifier.Percent(1f, duration: 3f);
+        stat.Add(haste);
+        stat.Tick(1f);
+        Assert.True(stat.Remove(haste));
+        Assert.False(stat.Remove(haste));
+        stat.Add(haste);
+        Assert.True(stat.Remove(stat.Modifiers[0]));
+        Assert.Equal(10f, stat.Value);
+    }
 }

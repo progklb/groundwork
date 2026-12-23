@@ -47,9 +47,15 @@ namespace Groundwork.Stats
             return Math.Min(Max, Math.Max(Min, (baseValue + flat) * percent * factor));
         }
 
-        public void Add(Modifier modifier) => _modifiers.Add(modifier ?? throw new ArgumentNullException(nameof(modifier)));
+        public void Add(Modifier modifier) => _modifiers.Add((modifier ?? throw new ArgumentNullException(nameof(modifier))).Started());
 
-        public bool Remove(Modifier modifier) => _modifiers.Remove(modifier);
+        /// <summary>Takes away a modifier that was added, or one from <see cref="Modifiers"/>. Returns false if it isn't there.</summary>
+        public bool Remove(Modifier modifier)
+        {
+            int at = _modifiers.FindIndex(m => m.Is(modifier));
+            if (at >= 0) _modifiers.RemoveAt(at);
+            return at >= 0;
+        }
 
         /// <summary>Takes away everything that came from one source, such as an item that is put down. Returns how many there were.</summary>
         public int RemoveFrom(object source) => _modifiers.RemoveAll(m => Equals(m.Source, source));

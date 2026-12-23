@@ -22,5 +22,6 @@ health.Drain(12);
 
 - **A value** is (base + flat) x (1 + percents) x multipliers.
 - **`Modifiers`** lists what changes a stat and why, ready for a tooltip.
+- **One modifier** can go on several stats, or be used again. Each stat counts down for itself.
 - **The key** can be an enum, a string or any type of your own.
 - **Time** is in any unit you like, as long as `Tick` and the durations agree.
