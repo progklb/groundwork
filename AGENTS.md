@@ -62,7 +62,8 @@ When a rule and a habit disagree, the rule wins. When this file and the code dis
 ## Code
 
 - `src` and `adapters` must compile in Unity 6.3: **.NET Standard 2.1 and C# 9**. That rules out records, `init`, file-scoped
-  namespaces and global usings. Tests and samples may use newer C#.
+  namespaces and global usings. Tests, samples and the site use C# 12. Never set `latest`: it means something else on each SDK,
+  and has broken the build on GitHub that way.
 - Nullable reference types are on, and warnings are errors in `dotnet` builds.
 - The namespace is the package name, such as `Groundwork.Saves`. One main public type per file, named after the file.
 - PascalCase for types and members, `_camelCase` for private fields. In types that Unity serializes, such as `SynthLayer`,
