@@ -24,12 +24,31 @@ namespace Groundwork.Pathfinding
     {
         private readonly int _width, _height;
 
-        // Notes for the search under way. They mean nothing between searches, so they are left out of saves.
-        [NonSerialized] private readonly float[] _cost;
-        [NonSerialized] private readonly int[] _cameFrom;
-        [NonSerialized] private readonly int[] _seenIn;
-        [NonSerialized] private readonly MinHeap<int> _open = new MinHeap<int>();
-        [NonSerialized] private int _search;
+        /// <summary>Notes for the search under way. They mean nothing between searches.</summary>
+        private sealed class Notes
+        {
+            public readonly float[] Cost;
+            public readonly int[] CameFrom, SeenIn;
+            public readonly MinHeap<int> Open = new MinHeap<int>();
+            public int Search;
+
+            public Notes(int tiles)
+            {
+                Cost = new float[tiles];
+                CameFrom = new int[tiles];
+                SeenIn = new int[tiles];
+            }
+
+            public void Add(int index, float cost, int cameFrom)
+            {
+                SeenIn[index] = Search;
+                Cost[index] = cost;
+                CameFrom[index] = cameFrom;
+            }
+        }
+
+        // Made by the first search and not by the constructor, because a finder that comes from a save has not been through it.
+        [NonSerialized] private Notes? _notes;
 
         /// <summary>The most tiles one search may look at. This keeps a crowd of agents cheap, and a search that runs out gives a partial way.</summary>
         public int NodeBudget { get; set; } = int.MaxValue;
@@ -49,9 +68,6 @@ namespace Groundwork.Pathfinding
             if (height < 1) throw new ArgumentOutOfRangeException(nameof(height), height, "A grid needs to be at least 1 high.");
             _width = width;
             _height = height;
-            _cost = new float[width * height];
-            _cameFrom = new int[width * height];
-            _seenIn = new int[width * height];
         }
 
         /// <summary>
@@ -64,19 +80,20 @@ namespace Groundwork.Pathfinding
             if (start == goal) return new Path<GridPoint>(Array.Empty<GridPoint>(), true, 0f);
             if (!GridMoves.InBounds(terrain, start) || !GridMoves.InBounds(terrain, goal)) return new Path<GridPoint>(Array.Empty<GridPoint>(), false, 0f);
 
+            var notes = _notes ??= new Notes(_width * _height);
             // Each search has a number, so the notes of the one before need no clearing.
-            if (++_search == int.MaxValue) { Array.Clear(_seenIn, 0, _seenIn.Length); _search = 1; }
-            _open.Clear();
+            if (++notes.Search == int.MaxValue) { Array.Clear(notes.SeenIn, 0, notes.SeenIn.Length); notes.Search = 1; }
+            notes.Open.Clear();
 
             int startIndex = Index(start), goalIndex = Index(goal);
             float nearest = Guess(start, goal);
             int nearestIndex = startIndex;
-            Note(startIndex, 0f, -1);
-            _open.Push(startIndex, nearest);
+            notes.Add(startIndex, 0f, -1);
+            notes.Open.Push(startIndex, nearest);
 
-            for (int looked = 0; _open.Count > 0 && looked < NodeBudget; looked++)
+            for (int looked = 0; notes.Open.Count > 0 && looked < NodeBudget; looked++)
             {
-                int current = _open.Pop();
+                int current = notes.Open.Pop();
                 if (current == goalIndex) { nearestIndex = goalIndex; break; }
                 var from = Point(current);
 
@@ -89,26 +106,19 @@ namespace Groundwork.Pathfinding
                     if (GridMoves.Squeezes(terrain, from, d)) continue;
 
                     int index = Index(to);
-                    float cost = _cost[current] + GridMoves.Cost(terrain, to, d);
-                    if (_seenIn[index] == _search && cost >= _cost[index]) continue;
-                    Note(index, cost, current);
+                    float cost = notes.Cost[current] + GridMoves.Cost(terrain, to, d);
+                    if (notes.SeenIn[index] == notes.Search && cost >= notes.Cost[index]) continue;
+                    notes.Add(index, cost, current);
                     float left = Guess(to, goal);
-                    _open.Push(index, cost + left);
+                    notes.Open.Push(index, cost + left);
                     if (left < nearest) { nearest = left; nearestIndex = index; }
                 }
             }
 
             var steps = new List<GridPoint>();
-            for (int i = nearestIndex; i != startIndex; i = _cameFrom[i]) steps.Add(Point(i));
+            for (int i = nearestIndex; i != startIndex; i = notes.CameFrom[i]) steps.Add(Point(i));
             steps.Reverse();
-            return new Path<GridPoint>(steps, nearestIndex == goalIndex, _cost[nearestIndex]);
-        }
-
-        private void Note(int index, float cost, int cameFrom)
-        {
-            _seenIn[index] = _search;
-            _cost[index] = cost;
-            _cameFrom[index] = cameFrom;
+            return new Path<GridPoint>(steps, nearestIndex == goalIndex, notes.Cost[nearestIndex]);
         }
 
         private float Guess(GridPoint a, GridPoint b) => GridMoves.StepsBetween(a, b, Diagonals) * CheapestMove;

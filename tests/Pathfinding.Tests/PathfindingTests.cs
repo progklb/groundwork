@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using Groundwork.Foundation;
 using Groundwork.Pathfinding;
 using Xunit;
@@ -182,5 +184,19 @@ public class PathfindingTests
         finder.Find(map, At(3, 2), At(0, 0));
         Assert.Equal(first, finder.Find(map, At(0, 1), At(3, 1)).Steps);
         Assert.Throws<ArgumentException>(() => finder.Find(new GridTerrain(5, 5), At(0, 0), At(1, 1)));
+    }
+
+    /// <summary>Groundwork.Saves makes an object without its constructor when that needs parameters, and leaves out [NonSerialized] fields.</summary>
+    [Fact]
+    public void AFinder_StillWorks_WhenItComesFromASave()
+    {
+        var saved = new GridPathfinder(4, 1) { Diagonals = false };
+        saved.Find(new GridTerrain(4, 1), At(0, 0), At(3, 0));
+        var loaded = (GridPathfinder)RuntimeHelpers.GetUninitializedObject(typeof(GridPathfinder));
+        foreach (var field in typeof(GridPathfinder).GetFields(BindingFlags.Instance | BindingFlags.NonPublic))
+            if (!field.IsDefined(typeof(NonSerializedAttribute))) field.SetValue(loaded, field.GetValue(saved));
+
+        Assert.Equal(3, loaded.Find(new GridTerrain(4, 1), At(0, 0), At(3, 0)).Steps.Count);
+        Assert.False(loaded.Diagonals);
     }
 }
