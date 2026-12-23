@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Xunit;
 
@@ -71,6 +72,32 @@ public class ArchitectureTests
                 Assert.All(needs.EnumerateObject().Where(d => d.Name.Contains("groundwork")), d => Assert.Equal(version, d.Value.GetString()));
         }
         Assert.Contains($"## {version}", File.ReadAllText(Path.Combine(Root, "CHANGELOG.md")));
+    }
+
+    /// <summary>
+    /// Unity's templates leave some modules out, and then an adapter that uses one without saying so doesn't compile. Nothing here
+    /// compiles the adapters, so this looks for the names that have come up. Add to it when an adapter uses another module.
+    /// </summary>
+    [Fact]
+    public void AnAdapterForUnity_NamesTheModulesItUses()
+    {
+        var modules = new (string Module, string Uses)[]
+        {
+            ("animation", @"\b(Animator|AnimationClip|AnimationEvent)\b"),
+            ("audio", @"\bAudio(Clip|Source|Listener)\b"),
+            ("imgui", @"\b(GUI|GUILayout|GUIContent|GUIStyle|EditorGUI|EditorGUILayout)\b"),
+            ("particlesystem", @"\bParticleSystem\b"),
+            ("physics", @"\b(Physics|Collider|Collision|Rigidbody|RaycastHit)\b"),
+            ("physics2d", @"\b(Physics|Collider|Collision|Rigidbody|RaycastHit)2D\b"),
+        };
+        foreach (var file in Files("adapters/Unity", "package.json"))
+        {
+            var folder = Path.GetRelativePath(Root, Path.GetDirectoryName(file)!);
+            var code = string.Join("\n", Files(folder, "*.cs").SelectMany(File.ReadLines).Where(l => !l.TrimStart().StartsWith("//")));
+            var used = modules.Where(m => Regex.IsMatch(code, m.Uses)).Select(m => "com.unity.modules." + m.Module);
+            var named = Json(file).GetProperty("dependencies").EnumerateObject().Select(d => d.Name).Where(d => d.StartsWith("com.unity.modules."));
+            Assert.Equal(used, named.OrderBy(d => d, StringComparer.Ordinal));
+        }
     }
 
     /// <summary>Unity identifies files by the ids in their .meta files, so those have to be committed and never repeat.</summary>
