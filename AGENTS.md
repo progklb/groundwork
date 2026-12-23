@@ -162,6 +162,17 @@ For a new version, in one commit:
 5. Run `dotnet test`, which checks that these agree, and commit.
 6. Tag that commit once it is on `main`: `git tag -a vx.y.z -m "Groundwork x.y.z"`. Never move a tag that has been pushed.
 
+## The website
+
+https://progklb.github.io/groundwork/ is built from `site/` and published by every push to `main`. It shows each package's README, so
+those are always current. The rest is up to you, in the same commit as the change:
+
+- **When a package changes in a way its users notice,** check that its demo still shows it well, and its line in
+  `site/wwwroot/finds.json` still describes it. Give a big new feature a place in the demo.
+- **When an adapter is added,** give it a line in `finds.json` and a picture in `art.js`. No test checks adapters.
+- **Build it and look at it** before you commit, in a wide and a narrow window. The README says how. `dotnet test` doesn't build the
+  site, and when the build fails on GitHub, the old site simply stays up.
+
 ## Adding a package
 
 1. Create `src/<Layer>/<Name>/` with `Groundwork.<Name>.csproj`, `Groundwork.<Name>.asmdef`, `package.json`, `csc.rsp` and
