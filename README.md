@@ -2,6 +2,8 @@
 
 Small, engine-agnostic C# packages for games, each with its own tests. Take only the ones you need.
 
+**[Dig through them on the website](https://progklb.github.io/groundwork/)**, where you can try each one in your browser.
+
 | Layer | Package | What it does |
 | --- | --- | --- |
 | Foundation | [Foundation](src/Foundation) | Seeded random numbers, noise, grid points, an ordered map |
@@ -74,3 +76,12 @@ dotnet run --project samples/GeometryDemo   # writes a small 3D scene as an .obj
 
 The rules for changing the library, adding packages, making versions and working in the submodule are in
 [AGENTS.md](AGENTS.md).
+
+## The website
+
+It is in [`site`](site) and runs the real packages as WebAssembly. Every push to `main` publishes it. To see it on your own machine:
+
+```
+dotnet publish site -c Release -o artifacts/site
+python3 -m http.server -d artifacts/site/wwwroot
+```

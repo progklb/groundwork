@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- The website. Its demos run the real packages in the browser, as WebAssembly. It is not in the solution, so that dotnet test stays quick. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishTrimmed>true</PublishTrimmed>
+    <!-- Trims .NET itself but keeps the packages and demos whole, because Saves finds their fields by reflection. -->
+    <TrimMode>partial</TrimMode>
+    <!-- Partial trimming keeps the packages whole, so their use of reflection is safe. -->
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../src/**/*.csproj" />
+    <Readme Include="../src/**/README.md;../adapters/**/README.md" />
+  </ItemGroup>
+  <!-- The page shows each package's own README, so nothing has to be written twice. -->
+  <Target Name="CopyReadmes" AfterTargets="Publish">
+    <Copy SourceFiles="@(Readme)" DestinationFiles="@(Readme->'$(PublishDir)wwwroot/packages/$([System.String]::Copy(%(FullPath)).Substring($([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/..').Length)))')" />
+  </Target>
+</Project>

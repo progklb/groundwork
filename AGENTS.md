@@ -145,7 +145,10 @@ For a new version, in one commit:
 2. Give the `.csproj` and the `.asmdef` the same references.
 3. Create `tests/<Name>.Tests`, and add both projects to `Groundwork.sln`.
 4. Run `tools/make-metas.sh`, which gives new files their Unity `.meta` files.
-5. Add it to the table in the README, and release a new version.
+5. Add it to the table in the README.
+6. Put it on the website: a line in `site/wwwroot/finds.json`, a picture in `art.js`, and a demo made of `site/Demos/<Name>Demo.cs`
+   and `site/wwwroot/demos/<Name>.js`. The page shows the package's README by itself.
+7. Release a new version.
 
 ## Git
 

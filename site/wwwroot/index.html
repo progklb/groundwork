@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groundwork: C# packages for games</title>
+<meta name="description" content="Small, engine-agnostic C# packages to build games on. Dig through the layers and try each one, live in your browser.">
+<meta property="og:title" content="Groundwork">
+<meta property="og:description" content="Small C# packages to build games on. Dig down and try each one, live in your browser.">
+<meta name="theme-color" content="#8fdcdc">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="finds.json" as="fetch" crossorigin>
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<main id="dig">
+<section id="sky">
+<div class="in">
+<h1>Groundwork</h1>
+<p>Small C# packages to build games on. Dig down, try each one, and take what you need.</p>
+<div class="row"><a class="btn dark-ink" href="#core">Start digging</a><a class="btn ghost" href="https://github.com/progklb/groundwork">See it on GitHub</a></div></div>
+<svg class="land" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="880" cy="0" r="44" fill="light-dark(#fff3b8,#f3ecff)"/>
+<path d="M0 230C180 130 330 190 480 150S820 60 1000 130s200 60 200 60V400H0Z" fill="var(--hillfar)"/>
+<g transform="translate(585 92) scale(.92)">
+<path d="M0 210V70h34V50h16v20h20V50h16v20h24V210Z" fill="#c9466a"/><path d="M62 210V70h24V50h0v20h24V210Z" fill="#a5325a"/><path d="M118 210V20h58V210Z" fill="#e0607c"/><path d="M147 210V20h29V210Z" fill="#b93b63"/><path d="M108 22 147-46 186 22Z" fill="#3b2a6b"/><path d="M147-46 186 22H147Z" fill="#2a1c52"/><path d="M145-40V-86l38 13-34 12v21Z" fill="#f2b23f"/><path d="M176 210V92h70V210Z" fill="#c9466a"/><path d="M212 210V92h34V210Z" fill="#a5325a"/><path d="M170 94 211 44 252 94Z" fill="#3b2a6b"/><path d="M136 78a11 11 0 0 1 22 0v20h-22ZM200 130a10 10 0 0 1 20 0v18h-20ZM40 120a9 9 0 0 1 18 0v18H40Z" fill="#ffe08a"/><path d="M128 210v-34a19 19 0 0 1 38 0v34Z" fill="#2b1630"/></g>
+<path d="M0 300C200 220 380 270 600 262S1000 210 1200 270V400H0Z" fill="var(--hill)"/>
+<g id="trees"></g>
+<path d="M0 350C240 318 420 352 640 338S1010 322 1200 346V400H0Z" fill="var(--grass)"/></svg></section>
+<div id="layers"></div>
+<div id="shaft" aria-hidden="true"><i></i><svg id="mole" viewBox="0 0 130 150"><defs><radialGradient id="gl"><stop offset="0" stop-color="#fff2b0" stop-opacity=".75"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></radialGradient></defs><circle cx="65" cy="62" r="62" fill="url(#gl)"/><path d="M10 132h110v10H10Z" fill="#c98a4c"/><path d="M24 132C18 78 38 48 65 48s47 30 41 84Z" fill="#5d4668"/><path d="M65 48c27 0 47 30 41 84H78C92 100 88 62 65 48Z" fill="#483455"/><ellipse cx="60" cy="112" rx="24" ry="20" fill="#8b6f96"/><path d="M36 66c-20 4-24 14-14 20 10 5 24-2 26-10Z" fill="#8b6f96"/><circle cx="19" cy="75" r="7" fill="#ff8a9c"/><circle cx="46" cy="66" r="4" fill="#1d0f22"/><circle cx="45" cy="65" r="1.4" fill="#fff"/><path d="M33 53c2-24 20-34 36-32s28 16 28 34Z" fill="#ffd23f"/><path d="M70 21c16 2 27 16 27 34H80C84 42 80 28 70 21Z" fill="#e8a820"/><path d="M27 50h74v8H27Z" fill="#ffd23f"/><circle cx="46" cy="38" r="9" fill="#2b1630"/><circle cx="46" cy="38" r="6" fill="#fffbe0"/><path d="M20 108c-8 4-9 14-3 17l12-3ZM100 104c10 4 12 16 5 20l-13-4Z" fill="#ff8a9c"/></svg></div>
+</main>
+<footer>
+<div class="in two">
+<div><h2>Use it in your project</h2><p>Add the repo as a submodule, so your game stays on one exact version. Then reference only the packages you need, or let the kit write that part for you.</p><pre>git submodule add https://github.com/progklb/groundwork.git shared/groundwork</pre>
+</div>
+<div><h2>Solid all the way down</h2><p>A package only uses the layers below it, and nothing under the engine layer knows about an engine. Tests check that on every change. Everything targets .NET Standard 2.1 and C# 9.</p><p><a href="https://github.com/progklb/groundwork">Source</a>, <a href="https://github.com/progklb/groundwork/blob/main/CHANGELOG.md">changelog</a> and <a href="https://github.com/progklb/groundwork/blob/main/AGENTS.md">rules for contributing</a></p></div></div></footer>
+<button id="bag" hidden></button>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<noscript><p class="noscript">This page needs JavaScript. The <a href="https://github.com/progklb/groundwork#readme">README on GitHub</a> lists every package too.</p></noscript>
+</body>
+</html>

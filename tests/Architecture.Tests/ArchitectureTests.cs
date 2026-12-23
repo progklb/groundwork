@@ -86,4 +86,18 @@ public class ArchitectureTests
                 Assert.True(ids.Add(File.ReadLines(path + ".meta").First(l => l.StartsWith("guid: "))), $"{path}.meta repeats an id.");
             }
     }
+
+    [Theory, MemberData(nameof(Packages))]
+    public void APackage_IsOnTheWebsite(string project)
+    {
+        var folder = Path.GetDirectoryName(project)!.Replace('\\', '/');
+        var name = Path.GetFileName(folder);
+        var find = Json(Path.Combine(Root, "site", "wwwroot", "finds.json")).EnumerateArray().Single(f => f.GetProperty("path").GetString() == folder);
+        Assert.Equal(name, find.GetProperty("key").GetString());
+        Assert.Equal(Layer(project).ToLowerInvariant(), find.GetProperty("layer").GetString());
+        Assert.Equal(References(project).Select(r => Path.GetFileName(Path.GetDirectoryName(r))).OrderBy(x => x),
+            find.GetProperty("needs").EnumerateArray().Select(n => n.GetString()).OrderBy(x => x));
+        Assert.True(File.Exists(Path.Combine(Root, "site", "Demos", name + "Demo.cs")), "It needs a demo in C#.");
+        Assert.True(File.Exists(Path.Combine(Root, "site", "wwwroot", "demos", name + ".js")), "It needs a page for the demo.");
+    }
 }

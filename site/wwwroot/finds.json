@@ -1,0 +1,21 @@
+[
+  {"key": "USound", "layer": "adapters", "name": "Sound for Unity", "short": "Recipes as AudioClips, editable in the Inspector", "path": "adapters/Unity/Sound", "needs": ["Sound"]},
+  {"key": "UGeometry", "layer": "adapters", "name": "Geometry for Unity", "short": "Turns meshes into Unity meshes", "path": "adapters/Unity/Geometry", "needs": ["Geometry"]},
+  {"key": "Evolution", "layer": "systems", "name": "Evolution", "short": "Evolves anything you can breed and score", "path": "src/Systems/Evolution", "needs": ["Foundation", "Genetics"]},
+  {"key": "Geometry", "layer": "core", "name": "Geometry", "short": "Low-poly meshes, built in code", "path": "src/Core/Geometry", "needs": []},
+  {"key": "Sound", "layer": "core", "name": "Sound", "short": "Sound effects from recipes, with no audio files", "path": "src/Core/Sound", "needs": []},
+  {"key": "Pathfinding", "layer": "core", "name": "Pathfinding", "short": "The cheapest way across any map", "path": "src/Core/Pathfinding", "needs": ["Foundation"]},
+  {"key": "Saves", "layer": "core", "name": "Saves", "short": "Whole worlds, saved and loaded safely", "path": "src/Core/Saves", "needs": []},
+  {"key": "UtilityAI", "layer": "core", "name": "Utility AI", "short": "Agents that weigh up what to do", "path": "src/Core/UtilityAI", "needs": ["Foundation"]},
+  {"key": "Genetics", "layer": "core", "name": "Genetics", "short": "Children that take after their parents", "path": "src/Core/Genetics", "needs": ["Foundation"]},
+  {"key": "Dice", "layer": "core", "name": "Dice", "short": "2d6+3, and d20 checks", "path": "src/Core/Dice", "needs": ["Foundation"]},
+  {"key": "StateMachine", "layer": "core", "name": "State machine", "short": "Guards, doors, menus and whole games", "path": "src/Core/StateMachine", "needs": []},
+  {"key": "Stats", "layer": "core", "name": "Stats", "short": "Strength, speed and health, with buffs", "path": "src/Core/Stats", "needs": []},
+  {"key": "Needs", "layer": "core", "name": "Needs", "short": "Hunger, rest and warmth that run down", "path": "src/Core/Needs", "needs": ["Foundation"]},
+  {"key": "Currency", "layer": "core", "name": "Currency", "short": "Prices and wallets in any currency", "path": "src/Core/Currency", "needs": []},
+  {"key": "Motion", "layer": "core", "name": "Motion", "short": "Springs and easing that feel alive", "path": "src/Core/Motion", "needs": ["Foundation"]},
+  {"key": "Events", "layer": "core", "name": "Events", "short": "Tell the rest of the game what happened", "path": "src/Core/Events", "needs": []},
+  {"key": "Timing", "layer": "core", "name": "Timing", "short": "Timers, cooldowns and schedules", "path": "src/Core/Timing", "needs": []},
+  {"key": "Logging", "layer": "core", "name": "Logging", "short": "A log with levels and topics", "path": "src/Core/Logging", "needs": []},
+  {"key": "Foundation", "layer": "foundation", "name": "Foundation", "short": "Seeded random numbers, noise and grids", "path": "src/Foundation", "needs": []}
+]
