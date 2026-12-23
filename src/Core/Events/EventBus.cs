@@ -46,16 +46,16 @@ namespace Groundwork.Events
         /// </summary>
         public void Publish<T>(T happened)
         {
-            if (happened == null) throw new ArgumentNullException(nameof(happened));
+            if (Event<T>.CanBeNull && happened == null) throw new ArgumentNullException(nameof(happened));
             // The event may be more than what it was declared as. A value type cannot, which saves putting it in an object.
-            var type = typeof(T).IsValueType ? typeof(T) : happened.GetType();
+            var type = typeof(T).IsValueType ? typeof(T) : happened!.GetType();
             object? boxed = null;
             foreach (var kind in KindsOf(type))
                 foreach (var subscriber in SubscribersTo(kind))
                 {
                     if (!subscriber.IsActive) continue; // it left while this event was being delivered
                     if (subscriber is Subscriber<T> exact) exact.Handler(happened);
-                    else subscriber.Deliver(boxed ??= happened);
+                    else subscriber.Deliver(boxed ??= happened!);
                 }
         }
 
@@ -90,6 +90,12 @@ namespace Groundwork.Events
         }
 
         private void Remove(Type type, Subscriber subscriber) => _subscribers[type] = SubscribersTo(type).Where(s => s != subscriber).ToArray();
+
+        /// <summary>Remembered per type, because comparing a value with null puts it in an object when the code is not optimised.</summary>
+        private static class Event<T>
+        {
+            public static readonly bool CanBeNull = default(T)! == null;
+        }
 
         private abstract class Subscriber : IDisposable
         {

@@ -85,6 +85,13 @@ public class EventBusTests
     }
 
     [Fact]
+    public void NoEvent_IsRejected()
+    {
+        Assert.Throws<ArgumentNullException>(() => _bus.Publish<string>(null!));
+        Assert.Throws<ArgumentNullException>(() => _bus.Publish<int?>(null));
+    }
+
+    [Fact]
     public void AValueEvent_IsDeliveredWithoutCreatingGarbage()
     {
         int total = 0;

@@ -1,10 +1,10 @@
 {
   "name": "com.progklb.groundwork.needs",
-  "version": "0.19.0",
+  "version": "0.19.1",
   "displayName": "Groundwork.Needs",
   "description": "Needs such as hunger and warmth that run down over time and demand attention.",
   "unity": "6000.3",
   "dependencies": {
-    "com.progklb.groundwork.foundation": "0.19.0"
+    "com.progklb.groundwork.foundation": "0.19.1"
   }
 }

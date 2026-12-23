@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.1 (2026-12-23)
+
+- **Events:** publishing a value type makes no garbage in Debug builds either. `dotnet test` failed on this unless it ran with `-c Release`.
+
 ## 0.19.0 (2026-12-23)
 
 The last useful parts of utilities-unity, which can now be archived.

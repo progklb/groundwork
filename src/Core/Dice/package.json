@@ -1,10 +1,10 @@
 {
   "name": "com.progklb.groundwork.dice",
-  "version": "0.19.0",
+  "version": "0.19.1",
   "displayName": "Groundwork.Dice",
   "description": "Dice such as 2d6+3, and checks with a d20.",
   "unity": "6000.3",
   "dependencies": {
-    "com.progklb.groundwork.foundation": "0.19.0"
+    "com.progklb.groundwork.foundation": "0.19.1"
   }
 }
