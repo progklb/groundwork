@@ -155,7 +155,7 @@ namespace Groundwork.Saves
             string? compares = type.SaysHowItCompares ? Text() : null;
             object? comparer = type.Now != null && compares != null ? ComparerFacts.Find(compares, _settings) : null;
             object o = type.Now == null ? Unknown.Value
-                : CanReuse(existing, type.Now, length) && (comparer == null || type.Now.Comparer!.Uses(existing!, comparer)) ? existing!
+                : CanReuse(existing, type.Now, length) && (!type.SaysHowItCompares || type.Now.Comparer!.Uses(existing!, comparer)) ? existing!
                 : comparer != null ? type.Now.Comparer!.Create(comparer)
                 : Create(type.Now, length);
             if (type.Now != null) _reused.Add(o);

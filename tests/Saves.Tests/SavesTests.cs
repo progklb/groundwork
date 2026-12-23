@@ -186,6 +186,16 @@ public sealed class SavesTests : IDisposable
         Assert.Contains("GREY", after.Other);
     }
 
+    private sealed class Loose { public HashSet<string> Words = new(StringComparer.OrdinalIgnoreCase); }
+
+    [Fact]
+    public void ACollectionThatWasMadePlainLater_IsStillPlainAfterLoading()
+    {
+        var copy = Copy(new Loose { Words = new() { "Jam", "JAM" } });
+        Assert.Equal(2, copy.Words.Count);
+        Assert.DoesNotContain("jam", copy.Words);
+    }
+
     [Fact]
     public void AnUnknownWayToCompare_IsRefusedWhenSaving()
     {

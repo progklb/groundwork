@@ -44,7 +44,8 @@ namespace Groundwork.Saves
             return settings.Constant(name);
         }
 
-        public bool Uses(object collection, object comparer) => _comparer.GetValue(collection)!.Equals(comparer);
+        /// <summary>Whether a collection compares like this, where null is the usual way.</summary>
+        public bool Uses(object collection, object? comparer) => _comparer.GetValue(collection)!.Equals(comparer ?? _default);
 
         public object Create(object comparer) => _constructor.Invoke(new[] { comparer });
     }
